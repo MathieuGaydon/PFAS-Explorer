@@ -5,40 +5,43 @@ use App\View\Component\Link;
 use App\View\Component\MapView;
 use App\View\Component\Paragraph;
 use App\View\Component\Strong;
+use App\Core\Translator;
 
 $enfants = [];
 
 if ($utilisateurs === null) {
     $enfants[] = new Paragraph([
-        'Bienvenue sur ',
+        Translator::get('home.welcome_prefix'),
         new Strong('PFAS-Explorer'),
-        ', votre plateforme de cartographie et d’analyse des contaminations aux PFAS.'
+        Translator::get('home.welcome_suffix')
     ]);
 
     $enfants[] = new Paragraph([
-        'Vous n\'êtes pas connecté. ',
-        new Link('/login', 'Connectez-vous'),
-        ' ou ',
-        new Link('/register', 'créez un compte'),
-        '.'
+        Translator::get('home.not_signed_in'),
+        new Link('/login', Translator::get('home.login')),
+        Translator::get('home.or'),
+        new Link('/register', Translator::get('home.create_account')),
+        Translator::get('home.period')
     ]);
 } else {
     $enfants[] = new Paragraph([
-        'Bonjour ',
+        Translator::get('home.greeting_prefix'),
         new Strong($utilisateurs['email'] ?? ''),
-        ', vous êtes connecté.'
+        Translator::get('home.greeting_suffix')
     ]);
 }
 
 $enfants[] = new MapView();
 
 echo new Layout(
-    title: 'Accueil - PFAS-EXPLORER',
-    description: 'PFAS-Explorer est une application web cartographique permettant d\'explorer les contaminations aux PFAS et de gérer des espaces de travail et des données environnementales.',
+    title: Translator::get('home.title'),
+    description: Translator::get('home.description'),
     enfants: $enfants,
     utilisateurs: $utilisateurs,
-    smTitle: 'PFAS-Explorer - Accueil',
-    smDescription: 'PFAS-Explorer est une application web cartographique permettant d\'explorer les contaminations aux PFAS et de gérer des espaces de travail et des données environnementales.',
-    smImage: 'http://localhost:8000/_assets/images/Logo_PFAS.webp',
-    smUrl: 'http://localhost:8000/'
+    smTitle: Translator::get('home.title'),
+    smDescription: Translator::get('home.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/',
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );

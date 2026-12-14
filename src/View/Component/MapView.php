@@ -2,15 +2,22 @@
 
 namespace App\View\Component;
 
+use App\Core\Translator;
+
 final class MapView extends Component
 {
     public function render(): string
     {
+        $selectedPoint = htmlspecialchars(Translator::get('map.selected_point'), ENT_QUOTES);
+        $nameLabel = htmlspecialchars(Translator::get('map.name'), ENT_QUOTES);
+        $latitudeLabel = htmlspecialchars(Translator::get('map.latitude'), ENT_QUOTES);
+        $longitudeLabel = htmlspecialchars(Translator::get('map.longitude'), ENT_QUOTES);
+
         return <<<HTML
         <div id="main-content">
             <div id="map"></div>
-            <div id="info"> 
-                <h2>Point sélectionné :</h2>
+            <div id="info" data-name-label="{$nameLabel}" data-latitude-label="{$latitudeLabel}" data-longitude-label="{$longitudeLabel}">
+                <h2>{$selectedPoint}</h2>
                 <ul>
                     <li id="dotName"></li>
                     <li id="lat"></li>

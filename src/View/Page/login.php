@@ -7,6 +7,7 @@ use App\View\Component\Input;
 use App\View\Component\Layout;
 use App\View\Component\Link;
 use App\View\Component\Paragraph;
+use App\Core\Translator;
 
 $messageSucces = $_SESSION['message_succes'] ?? null;
 unset($_SESSION['message_succes']);
@@ -19,27 +20,29 @@ if ($messageSucces !== null) {
 $enfants[] = new Alert($erreur === null ? [] : [$erreur]);
 
 $enfants[] = new Form('/login', [
-    new Input('email', 'Email', 'email', $email ?? ''),
-    new Input('password', 'Mot de passe', 'password'),
-    new Button('Se connecter'),
+    new Input('email', Translator::get('login.email'), 'email', $email ?? ''),
+    new Input('password', Translator::get('login.password'), 'password'),
+    new Button(Translator::get('login.submit')),
     new Paragraph([
-        new Link('/forgot-password', 'Mot de passe oublié ?')
+        new Link('/forgot-password', Translator::get('login.forgot_password'))
     ], 'forgot-password-link'),
 ]);
 
 $enfants[] = new Paragraph([
-    'Pas encore de compte ? ',
-    new Link('/register', 'Inscrivez-vous'),
-    '.'
+    Translator::get('login.no_account'),
+    new Link('/register', Translator::get('login.register')),
+    Translator::get('home.period')
 ]);
 
 echo new Layout(
-    title: 'PFAS-Explorer - Connexion',
-    description: 'Connectez-vous à votre PFAS-Explorer.',
+    title: Translator::get('login.title'),
+    description: Translator::get('login.description'),
     enfants: $enfants,
     utilisateurs: $utilisateurs ?? null,
-    smTitle: 'PFAS-Explorer - Connexion',
-    smDescription: 'Connectez-vous à votre PFAS-Explorer.',
-    smImage: 'http://localhost:8000/_assets/images/Logo_PFAS.webp',
-    smUrl: 'http://localhost:8000/login'
+    smTitle: Translator::get('login.title'),
+    smDescription: Translator::get('login.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/login',
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );

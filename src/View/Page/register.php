@@ -7,39 +7,42 @@ use App\View\Component\Input;
 use App\View\Component\Layout;
 use App\View\Component\Link;
 use App\View\Component\Paragraph;
+use App\Core\Translator;
 
 if ($succes ?? false) {
     $enfants = [
-        new Alert(['Votre compte a été créé avec succès !'], 'success'),
+        new Alert([Translator::get('register.success')], 'success'),
         new Paragraph([
-            new Link('/login', 'Connectez-vous dès maintenant'),
-            '.'
+            new Link('/login', Translator::get('register.login_now')),
+            Translator::get('home.period')
         ])
     ];
 } else {
     $enfants = [
         new Alert($erreurs ?? []),
         new Form('/register', [
-            new Input('email', 'Email', 'email', $email ?? ''),
-            new Input('password', 'Mot de passe', 'password', $password ?? ''),
-            new Input('confirmation', 'Confirmation mot de passe', 'password'),
-            new Button('S\'inscrire')
+            new Input('email', Translator::get('register.email'), 'email', $email ?? ''),
+            new Input('password', Translator::get('register.password'), 'password', $password ?? ''),
+            new Input('confirmation', Translator::get('register.confirm_password'), 'password'),
+            new Button(Translator::get('register.submit'))
         ]),
         new Paragraph([
-            'Vous avez déjà un compte ? ',
-            new Link('/login', 'Connectez-vous'),
-            '.'
+            Translator::get('register.have_account'),
+            new Link('/login', Translator::get('home.login')),
+            Translator::get('home.period')
         ])
     ];
 }
 
 echo new Layout(
-    title: 'PFAS-Explorer - Inscription',
-    description: 'Inscrivez-vous dès maintenant sur le site PFAS-Explorer.',
+    title: Translator::get('register.title'),
+    description: Translator::get('register.description'),
     enfants: $enfants,
     utilisateurs: $utilisateurs ?? null,
-    smTitle: 'PFAS-Explorer - Inscription',
-    smDescription: 'Inscrivez-vous dès maintenant sur le site PFAS-Explorer.',
-    smImage: 'http://localhost:8000/_assets/images/Logo_PFAS.webp',
-    smUrl: 'http://localhost:8000/register'
+    smTitle: Translator::get('register.title'),
+    smDescription: Translator::get('register.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/register',
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );

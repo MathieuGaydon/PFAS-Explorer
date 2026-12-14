@@ -15,10 +15,11 @@ function printDot(p) {
 
 function getInfo(e) {
     var p = e.target.getLatLng();
+    var labels = document.getElementById('info').dataset;
     //document.getElementById('dotId').textContent = 'ID : '+e.target.options.dotId;
-    document.getElementById('dotName').textContent = 'Nom : '+e.target.options.dotName;
-    document.getElementById('lat').textContent = 'Latitude : '+p.lat;
-    document.getElementById('long').textContent = 'Longitude : '+p.lng;
+    document.getElementById('dotName').textContent = labels.nameLabel + e.target.options.dotName;
+    document.getElementById('lat').textContent = labels.latitudeLabel + p.lat;
+    document.getElementById('long').textContent = labels.longitudeLabel + p.lng;
     document.getElementById('info').style.display = 'block';
     e.target.setStyle({fillColor: 'green', fillOpacity: 1});
 }

@@ -1,16 +1,19 @@
 <?php
+use App\Core\Translator;
 use App\View\Component\Layout;
 use App\View\Component\ForgotPassword;
 
 echo new Layout(
-    title: 'PFAS-Explorer - Mot de passe oublié',
-    description: 'Réinitialisez votre mot de passe de votre compte PFAS-Explorer.',
-    smTitle: 'PFAS-Explorer - Mot de passe oublié',
-    smDescription: 'Réinitialisez votre mot de passe de votre compte PFAS-Explorer.',
-    smImage: 'https://pfas-explorer.alwaysdata.net/_assets/images/Logo_PFAS.webp',
-    smUrl: 'https://pfas-explorer.alwaysdata.net/forgot-password',
+    title: Translator::get('forgot.title'),
+    description: Translator::get('forgot.description'),
+    smTitle: Translator::get('forgot.title'),
+    smDescription: Translator::get('forgot.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/forgot-password',
     utilisateurs: $utilisateurs ?? null,
     enfants: [
         new ForgotPassword($erreurs ?? [], $email ?? '')
-    ]
+    ],
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );

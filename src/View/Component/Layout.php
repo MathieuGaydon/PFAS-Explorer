@@ -2,6 +2,9 @@
 
 namespace App\View\Component;
 
+use App\Core\Env;
+use App\Core\Translator;
+
 final class Layout extends Component
 {
     public function __construct(
@@ -12,7 +15,9 @@ final class Layout extends Component
         private readonly ?string $smTitle = null,
         private readonly ?string $smDescription = null,
         private readonly ?string $smImage = null,
-        private readonly ?string $smUrl = null
+        private readonly ?string $smUrl = null,
+        private readonly string $languageCsrfToken = '',
+        private readonly string $currentPath = '/'
     ) {
     }
 
@@ -22,18 +27,26 @@ final class Layout extends Component
         $description = $this->e($this->description);
         $smTitle = $this->e($this->smTitle ?? '');
         $smDescription = $this->e($this->smDescription ?? '');
-        $smImage = $this->e($this->smImage ?? '');
-        $smUrl = $this->e($this->smUrl ?? '');
+        $locale = Translator::locale();
+        $languageCsrfToken = $this->e($this->languageCsrfToken);
+        $currentPath = $this->e($this->currentPath);
+        $frenchSelected = $locale === 'fr' ? ' selected' : '';
+        $englishSelected = $locale === 'en' ? ' selected' : '';
+        $siteUrl = rtrim(Env::get('APP_URL') ?: 'https://pfas-explorer.alwaysdata.net', '/');
+        $smImage = $this->smImage === null ? '' : $this->e($siteUrl . '/' . ltrim($this->smImage, '/'));
+        $smUrl = $this->smUrl === null ? '' : $this->e($siteUrl . '/' . ltrim($this->smUrl, '/'));
 
         $nav = $this->renderAll(
             $this->utilisateurs === null
                 ? [
-                    new Link('/', 'Accueil', 'inside'),
-                    new Link('/login', 'Connexion', 'inside'),
-                    new Link('/register', 'Inscription', 'inside'),
+                    new Link('/', Translator::get('navigation.home'), 'inside'),
+                    new Link('/contact', Translator::get('navigation.contact'), 'inside'),
+                    new Link('/login', Translator::get('navigation.login'), 'inside'),
+                    new Link('/register', Translator::get('navigation.register'), 'inside'),
                 ]
                 : [
-                    new Link('/', 'Accueil', 'inside'),
+                    new Link('/', Translator::get('navigation.home'), 'inside'),
+                    new Link('/contact', Translator::get('navigation.contact'), 'inside'),
                     new LogoutForm(),
                 ]
         );
@@ -41,7 +54,7 @@ final class Layout extends Component
 
         return <<<HTML
         <!DOCTYPE html>
-        <html lang="fr">
+        <html lang="{$locale}">
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,6 +65,7 @@ final class Layout extends Component
             <link rel="stylesheet" href="/_assets/styles/login.css">
             <link rel="stylesheet" href="/_assets/styles/legalnotice.css">
             <link rel="stylesheet" href="/_assets/styles/sitemap.css">
+            <link rel="stylesheet" href="/_assets/styles/contact.css">
             <link rel="stylesheet" href="/_assets/styles/homepage.css">
             <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
             <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
@@ -77,8 +91,18 @@ final class Layout extends Component
                     <a href="/" class="btn-accueil">PFAS-EXPLORER</a>
                 </div>
                 <!-- Menu -->
-                <nav id="buttonnav" aria-label="Navigation principale">
+                <nav id="buttonnav" aria-label="{$this->e(Translator::get('navigation.main'))}">
                     {$nav}
+                    <form action="/language" method="post" class="language-form">
+                        <input type="hidden" name="csrf_token" value="{$languageCsrfToken}">
+                        <input type="hidden" name="return_to" value="{$currentPath}">
+                        <label for="site-language" class="visually-hidden">{$this->e(Translator::get('language.label'))}</label>
+                        <select id="site-language" name="locale">
+                            <option value="fr"{$frenchSelected}>{$this->e(Translator::get('language.french'))}</option>
+                            <option value="en"{$englishSelected}>{$this->e(Translator::get('language.english'))}</option>
+                        </select>
+                        <button type="submit">{$this->e(Translator::get('language.change'))}</button>
+                    </form>
                 </nav>
             </header>
         
@@ -91,21 +115,21 @@ final class Layout extends Component
                 <div class="footer-description">
                     <h3 class="title-footer">PFAS-EXPLORER</h3>
                     <p>
-                        PFAS-Explorer est une application web cartographique permettant d'explorer les contaminations
-                        aux PFAS et de gérer des espaces de travail et des données environnementales.
+                        {$this->e(Translator::get('footer.description'))}
                     </p>
                 </div>
                 <div class="footer-nav-col">
-                    <h4 class="footer-subtitle">Navigation</h4>
+                    <h4 class="footer-subtitle">{$this->e(Translator::get('footer.navigation'))}</h4>
                     <div class="footer-hyperlinks">
-                        <a href="/" class="footer-link">Accueil</a>
-                        <a href="/legalnotice" class="footer-link">Mentions Légales</a>
-                        <a href="/sitemap" class="footer-link">Plan du site</a>
+                        <a href="/" class="footer-link">{$this->e(Translator::get('navigation.home'))}</a>
+                        <a href="/contact" class="footer-link">{$this->e(Translator::get('navigation.contact'))}</a>
+                        <a href="/legalnotice" class="footer-link">{$this->e(Translator::get('footer.legal_notice'))}</a>
+                        <a href="/sitemap" class="footer-link">{$this->e(Translator::get('footer.sitemap'))}</a>
                     </div>
                 </div>
                 <div class="footer-meta-col">
-                    <p class="footer-copy">© 2026 - Tous droits réservés</p>
-                    <a href="#top" class="footer-link return-top" title="Retour en haut de page" aria-label="Retour en haut de page">↑</a>
+                    <p class="footer-copy">© 2026 - {$this->e(Translator::get('footer.rights'))}</p>
+                    <a href="#top" class="footer-link return-top" title="{$this->e(Translator::get('footer.back_to_top'))}" aria-label="{$this->e(Translator::get('footer.back_to_top'))}">↑</a>
                 </div>
             </div>
         </footer>

@@ -7,28 +7,31 @@ use App\View\Component\Input;
 use App\View\Component\Layout;
 use App\View\Component\Paragraph;
 use App\View\Component\Link;
+use App\Core\Translator;
 
 $enfants = [
     new Alert($erreurs ?? []),
     new Paragraph([
-        'Un code de vérification vous a été envoyé par email. Saisissez-le ci-dessous.'
+        Translator::get('reset.verify.instructions')
     ]),
     new Form('/reset-password-verify', [
-        new Input('code', 'Code de vérification', 'text'),
-        new Button('Vérifier le code'),
+        new Input('code', Translator::get('reset.verify.code'), 'text'),
+        new Button(Translator::get('reset.verify.submit')),
     ]),
     new Paragraph([
-        new Link('/forgot-password', 'Renvoyer un code')
+        new Link('/forgot-password', Translator::get('reset.verify.resend'))
     ])
 ];
 
 echo new Layout(
-    title: 'PFAS-Explorer - Vérification du code',
-    description: 'Saisissez le code de vérification reçu par email.',
+    title: Translator::get('reset.verify.title'),
+    description: Translator::get('reset.verify.description'),
     enfants: $enfants,
     utilisateurs: $utilisateurs ?? null,
-    smTitle: 'PFAS-Explorer - Vérification du code',
-    smDescription: 'Saisissez le code de vérification reçu par email.',
-    smImage: 'http://localhost:8000/_assets/images/Logo_PFAS.webp',
-    smUrl: 'http://localhost:8000/reset-password-verify'
+    smTitle: Translator::get('reset.verify.title'),
+    smDescription: Translator::get('reset.verify.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/reset-password-verify',
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );

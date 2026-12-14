@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
+use App\Core\Translator;
 use App\Model\UserRepository;
 use App\Model\Token;
 use PDO;
@@ -58,7 +59,7 @@ final class ResetPasswordController
         $tokenModel = new Token($this->pdo);
 
         if (!$tokenModel->isValid($userId, $code)) {
-            $erreurs[] = 'Le code saisi est invalide ou expiré.';
+            $erreurs[] = Translator::get('reset.verify.invalid_code');
         } else {
             // Le code est bon, on autorise l'étape finale pendant 15 minutes
             $request->setSession('reset_verified_user', $userId);
@@ -116,11 +117,11 @@ final class ResetPasswordController
         $erreurs = [];
 
         if (strlen($password) < 8) {
-            $erreurs[] = 'Le mot de passe doit contenir au moins 8 caractères.';
+            $erreurs[] = Translator::get('register.short_password');
         }
 
         if ($password !== $confirmation) {
-            $erreurs[] = 'Les mots de passe ne correspondent pas.';
+            $erreurs[] = Translator::get('reset.new.password_mismatch');
         }
 
         if (empty($erreurs)) {
@@ -136,15 +137,12 @@ final class ResetPasswordController
                     $_SESSION['reset_verified_until']
                 );
 
-                $_SESSION['message_succes'] = implode(' ', [
-                    'Votre mot de passe a bien été modifié.',
-                    'Vous pouvez maintenant vous connecter.'
-                ]);
+                $_SESSION['message_succes'] = Translator::get('reset.success');
 
                 return Response::redirect('/login');
             }
 
-            $erreurs[] = 'Une erreur est survenue lors de la mise à jour.';
+            $erreurs[] = Translator::get('reset.new.update_failed');
         }
 
         return $this->view->render('reset-password-new', [

@@ -2,16 +2,19 @@
 
 use App\View\Component\Layout;
 use App\View\Component\LegalNotice;
+use App\Core\Translator;
 
 echo new Layout(
-    title: 'PFAS-Explorer - Mentions Légales',
-    description: 'Mentions Légales du site PFAS-Explorer.',
+    title: Translator::get('legal.title'),
+    description: Translator::get('legal.description'),
     enfants: [
         new LegalNotice()
     ],
     utilisateurs: $utilisateurs ?? null,
-    smTitle: 'PFAS-Explorer - Mentions Légales',
-    smDescription: 'Mentions Légales du site PFAS-Explorer.',
-    smImage: 'http://localhost:8000/_assets/images/Logo_PFAS.webp',
-    smUrl: 'http://localhost:8000/legalnotice'
+    smTitle: Translator::get('legal.title'),
+    smDescription: Translator::get('legal.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/legalnotice',
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );
