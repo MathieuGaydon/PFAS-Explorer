@@ -3,25 +3,28 @@
 use App\View\Component\Layout;
 use App\View\Component\Link;
 use App\View\Component\Paragraph;
+use App\Core\Translator;
 
 $enfants = [
     new Paragraph([
-        'La page demandée (',
+        Translator::get('not_found.message_prefix'),
         $chemin ?? '',
-        ') n\'existe pas.'
+        Translator::get('not_found.message_suffix')
     ]),
     new Paragraph([
-        new Link('/', 'Retourner à l\'accueil')
+        new Link('/', Translator::get('not_found.back_home'))
     ])
 ];
 
 echo new Layout(
-    title: 'Erreur 404 - PFAS-Explorer',
-    description: 'La page demandée n\'existe pas sur PFAS-Explorer.',
+    title: Translator::get('not_found.title'),
+    description: Translator::get('not_found.description'),
     enfants: $enfants,
     utilisateurs: $utilisateurs ?? null,
-    smTitle: 'Erreur 404 - Page non trouvée',
-    smDescription: 'La page demandée n\'existe pas sur PFAS-Explorer.',
-    smImage: 'http://localhost:8000/_assets/images/Logo_PFAS.webp',
-    smUrl: 'http://localhost:8000/'
+    smTitle: Translator::get('not_found.title'),
+    smDescription: Translator::get('not_found.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/',
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );

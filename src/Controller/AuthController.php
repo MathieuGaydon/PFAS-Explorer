@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
+use App\Core\Translator;
 use App\Model\UserRepository;
 
 class AuthController
@@ -45,7 +46,7 @@ class AuthController
         }
 
         return $this->view->render('login', [
-            'erreur' => 'Email ou mot de passe incorrect.',
+            'erreur' => Translator::get('login.invalid_credentials'),
             'email' => $email,
             'utilisateurs' => $request->session('utilisateur'),
         ]);
@@ -71,20 +72,20 @@ class AuthController
         $confirmation = (string)$request->post('confirmation', '');
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = 'L\'adresse email est invalide.';
+            $erreurs[] = Translator::get('register.invalid_email');
         }
 
         if (strlen($password) < 8) {
-            $erreurs[] = 'Le mot de passe doit contenir au moins 8 caractères.';
+            $erreurs[] = Translator::get('register.short_password');
         }
 
         if ($password !== $confirmation) {
-            $erreurs[] = 'Les deux mots de passe ne correspondent pas.';
+            $erreurs[] = Translator::get('register.password_mismatch');
         }
 
         if (empty($erreurs)) {
             if ($this->repository->findByEmail($email)) {
-                $erreurs[] = 'Un compte existe déjà avec cet email.';
+                $erreurs[] = Translator::get('register.email_exists');
             }
         }
 

@@ -2,22 +2,46 @@
 
 namespace App\View\Component;
 
+use App\Core\Translator;
+
 final class LegalNotice extends Component
 {
     public function render(): string
     {
+        $translations = [
+            'legal.heading',
+            'legal.publishers',
+            'legal.contact',
+            'legal.hosting',
+            'legal.personal_data',
+            'legal.data_responsibility',
+            'legal.data_collected',
+            'legal.data_necessary',
+            'legal.data_sharing',
+            'legal.gdpr_intro',
+            'legal.access',
+            'legal.rectification',
+            'legal.erasure',
+            'legal.objection',
+        ];
+        $text = [];
+
+        foreach ($translations as $key) {
+            $text[$key] = htmlspecialchars(Translator::get($key), ENT_QUOTES);
+        }
+
         return <<<HTML
         <div class="legal_notice">
-            <h2>Mentions Légales</h2>
-            <h3>Editeurs</h3>
+            <h2>{$text['legal.heading']}</h2>
+            <h3>{$text['legal.publishers']}</h3>
             <ul>
                 <li>BAYEUX Tristan</li>
                 <li>CHARDONNET Kyle</li>
                 <li>GAYDON Mathieu</li>
                 <li>LIU Wanfu</li>
             </ul>
-            <p>Adresse de contact : project.sae708@gmail.com</p>
-            <h3>Hébergement</h3>
+            <p>{$text['legal.contact']}</p>
+            <h3>{$text['legal.hosting']}</h3>
             <ul>
                 <li>Alwaysdata (https://www.alwaysdata.fr)</li>
                 <li>SARL au capital de 200 000 €</li>
@@ -26,19 +50,19 @@ final class LegalNotice extends Component
                 <li>N° TVA : FR66492893490</li>
                 <li>Siège social : 91 RUE DU FAUBOURG SAINT-HONORE - 75008 PARIS - France</li>
             </ul>
-            <h3>Données personnelles</h3>
+            <h3>{$text['legal.personal_data']}</h3>
             <ul>
-                <li>Les données personnelles collectées sur ce site sont traitées sous la responsabilité des étudiants concepteurs du projet dans le cadre du projet académique du BUT Informatique de l'IUT d'Aix-Marseille Université.</li>
-                <li>Dans le cadre de l'utilisation du site, nous pouvons être amenés à collecter et traiter les données suivantes : Formulaire d'inscription / Connexion : Nom, prénom, adresse e-mail, mot de passe. Numéro de téléphone pour l’authentification à double facteurs.</li>
-                <li>Les données recueillies sont strictement nécessaires à la gestion des comptes utilisateurs et l’accès aux services du site.</li>
-                <li>Les données collectées sont exclusivement destinées à l'équipe projet et à l'encadrement pédagogique. Aucune donnée personnelle n'est transmise, vendue ou cédée à des tiers à des fins commerciales.</li>
+                <li>{$text['legal.data_responsibility']}</li>
+                <li>{$text['legal.data_collected']}</li>
+                <li>{$text['legal.data_necessary']}</li>
+                <li>{$text['legal.data_sharing']}</li>
             </ul>
-            <p>Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi « Informatique et Libertés », vous disposez des droits suivants concernant vos données :</p>
+            <p>{$text['legal.gdpr_intro']}</p>
             <ul>
-                <li>Droit d'accès : Obtenir la confirmation que vos données sont traitées et en obtenir une copie.</li>
-                <li>Droit de rectification : Demander la correction de données inexactes ou incomplètes.</li>
-                <li>Droit à l'effacement (« droit à l'oubli ») : Demander la suppression de vos données personnelles.</li>
-                <li>Droit d'opposition : Vous opposer à tout moment au traitement de vos données.</li>
+                <li>{$text['legal.access']}</li>
+                <li>{$text['legal.rectification']}</li>
+                <li>{$text['legal.erasure']}</li>
+                <li>{$text['legal.objection']}</li>
             </ul>
         </div>
         HTML;

@@ -2,16 +2,19 @@
 
 use App\View\Component\Layout;
 use App\View\Component\SiteMap;
+use App\Core\Translator;
 
 echo new Layout(
-    title: 'PFAS-Explorer - Plan du site',
-    description: 'Plan du site PFAS-Explorer.',
+    title: Translator::get('sitemap.title'),
+    description: Translator::get('sitemap.description'),
     enfants: [
         new SiteMap()
     ],
     utilisateurs: $utilisateurs ?? null,
-    smTitle: 'PFAS-Explorer - Plan du site',
-    smDescription: 'Plan du site PFAS-Explorer.',
-    smImage: 'http://localhost:8000/_assets/images/Logo_PFAS.webp',
-    smUrl: 'http://localhost:8000/sitemap'
+    smTitle: Translator::get('sitemap.title'),
+    smDescription: Translator::get('sitemap.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/sitemap',
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );

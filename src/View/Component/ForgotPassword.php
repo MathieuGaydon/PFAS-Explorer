@@ -2,6 +2,8 @@
 
 namespace App\View\Component;
 
+use App\Core\Translator;
+
 final class ForgotPassword extends Component
 {
     public function __construct(
@@ -15,20 +17,16 @@ final class ForgotPassword extends Component
         return $this->renderAll([
             new Alert($this->erreurs),
             new Paragraph([
-                implode(' ', [
-                    'Saisissez l’adresse email de votre compte.',
-                    'Si un compte existe avec cette adresse,',
-                    'un code de vérification vous sera envoyé.'
-                ])
+                Translator::get('forgot.instructions')
             ]),
             new Form('/forgot-password', [
-                new Input('email', 'Adresse email', 'email', $this->email),
-                new Button('Envoyer le code'),
+                new Input('email', Translator::get('forgot.email'), 'email', $this->email),
+                new Button(Translator::get('forgot.submit')),
             ]),
             new Paragraph([
-                'Vous vous souvenez de votre mot de passe ? ',
-                new Link('/login', 'Retour à la connexion'),
-                '.'
+                Translator::get('forgot.remembered'),
+                new Link('/login', Translator::get('forgot.back_to_login')),
+                Translator::get('home.period')
             ]),
         ]);
     }

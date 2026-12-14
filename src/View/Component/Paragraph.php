@@ -13,7 +13,7 @@ final class Paragraph extends Component
     public function render(): string
     {
         $content = $this->renderAll($this->enfants);
-        $classAttr = $this->class !== '' ? " class=\"{$this->class}\"" : '';
+        $classAttr = $this->class !== '' ? ' class="' . $this->e($this->class) . '"' : '';
 
         return "<p{$classAttr}>$content</p>";
     }

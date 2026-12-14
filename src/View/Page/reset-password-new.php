@@ -6,26 +6,29 @@ use App\View\Component\Form;
 use App\View\Component\Input;
 use App\View\Component\Layout;
 use App\View\Component\Paragraph;
+use App\Core\Translator;
 
 $enfants = [
     new Alert($erreurs ?? []),
     new Paragraph([
-        'Choisissez un nouveau mot de passe pour votre compte.'
+        Translator::get('reset.new.instructions')
     ]),
     new Form('/reset-password', [
-        new Input('password', 'Nouveau mot de passe', 'password'),
-        new Input('confirmation', 'Confirmation du mot de passe', 'password'),
-        new Button('Modifier mon mot de passe'),
+        new Input('password', Translator::get('reset.new.password'), 'password'),
+        new Input('confirmation', Translator::get('reset.new.confirm_password'), 'password'),
+        new Button(Translator::get('reset.new.submit')),
     ]),
 ];
 
 echo new Layout(
-    title: 'PFAS-Explorer - Nouveau mot de passe',
-    description: 'Choisissez un nouveau mot de passe pour votre compte PFAS-Explorer.',
+    title: Translator::get('reset.new.title'),
+    description: Translator::get('reset.new.description'),
     enfants: $enfants,
     utilisateurs: $utilisateurs ?? null,
-    smTitle: 'PFAS-Explorer - Nouveau mot de passe',
-    smDescription: 'Choisissez un nouveau mot de passe pour votre compte PFAS-Explorer.',
-    smImage: 'http://localhost:8000/_assets/images/Logo_PFAS.webp',
-    smUrl: 'http://localhost:8000/reset-password'
+    smTitle: Translator::get('reset.new.title'),
+    smDescription: Translator::get('reset.new.description'),
+    smImage: '/_assets/images/Logo_PFAS.webp',
+    smUrl: '/reset-password',
+    languageCsrfToken: $languageCsrfToken ?? '',
+    currentPath: $currentPath ?? '/'
 );

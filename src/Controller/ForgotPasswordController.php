@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
+use App\Core\Translator;
 use App\Model\UserRepository;
 use App\Model\Token;
 use PDO;
@@ -43,7 +44,7 @@ final class ForgotPasswordController
         $email = trim((string)$request->post('email', ''));
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = 'L\'adresse email n\'est pas valide.';
+            $erreurs[] = Translator::get('forgot.invalid_email');
         } else {
             $utilisateur = $this->repository->findByEmail($email);
 
@@ -56,7 +57,7 @@ final class ForgotPasswordController
                     $request->setSession('reset_user_id', $utilisateur->id);
                 } else {
                     $tokenModel->deleteForUser($utilisateur->id);
-                    $erreurs[] = 'Impossible d\'envoyer l\'email pour le moment, veuillez réessayer.';
+                    $erreurs[] = Translator::get('forgot.send_failed');
                 }
             }
 
@@ -75,20 +76,30 @@ final class ForgotPasswordController
     private function sendResetMail(string $email, string $code): bool
     {
         $to = $email;
-        $subject = 'Réinitialisation de votre mot de passe - PFAS-Explorer';
+        $subject = Translator::get('forgot.mail_subject');
         $headers = "MIME-Version: 1.0\r\n";
         $headers .= "Content-type: text/html; charset=UTF-8\r\n";
         $headers .= "From: PFAS-Explorer <no-reply@pfas-explorer.alwaysdata.net>\r\n";
 
+        $locale = Translator::locale();
+        $mailTitle = htmlspecialchars(Translator::get('forgot.mail_title'), ENT_QUOTES);
+        $instruction = htmlspecialchars(Translator::get('forgot.mail_instruction'), ENT_QUOTES);
+        $expiry = htmlspecialchars(
+            Translator::get('forgot.mail_expiry_prefix')
+            . self::TOKEN_LIFETIME_MINUTES
+            . Translator::get('forgot.mail_expiry_suffix'),
+            ENT_QUOTES
+        );
+
         $message = '
         <!DOCTYPE html>
-        <html lang="fr">
-        <head><meta charset="UTF-8"><title>Réinitialisation</title></head>
+        <html lang="' . $locale . '">
+        <head><meta charset="UTF-8"><title>' . $mailTitle . '</title></head>
         <body>
-            <h2>Réinitialisation de mot de passe</h2>
-            <p>Voici votre code de vérification :</p>
+            <h2>' . $mailTitle . '</h2>
+            <p>' . $instruction . '</p>
             <p style="font-size: 24px; font-weight: bold; letter-spacing: 4px;">' . htmlspecialchars($code) . '</p>
-            <p>Ce code est valide pendant ' . self::TOKEN_LIFETIME_MINUTES . ' minutes.</p>
+            <p>' . $expiry . '</p>
         </body>
         </html>
         ';
