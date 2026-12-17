@@ -23,6 +23,7 @@ function getInfo(e) {
     e.target.setStyle({fillColor: 'green', fillOpacity: 1});
 }
 
+var form = document.querySelector('.filters');
 //fonction qui nettoie la carte des points affichés et re-imprime tout
 async function refresh() {
     //on met à jours les coordonnées visibles à l'écran
@@ -32,6 +33,7 @@ async function refresh() {
     var minLong  = bounds.getWest();
     var maxLong  = bounds.getEast();
     var url = '/api/dots'+'?minLat='+minLat+'&maxLat='+maxLat+'&minLong='+minLong+'&maxLong='+maxLong;
+    url += '&' + new URLSearchParams(new FormData(form));
     //attend le traitement de la requête et récupère le résultat en json
     var dots = await (await fetch(url)).json();
     layer.clearLayers();
@@ -40,4 +42,5 @@ async function refresh() {
 
 //on rafraichis la carte a chaque mouvement
 map.on('moveend', refresh);
-refresh(); 
+refresh();
+form.addEventListener('change', refresh);

@@ -7,6 +7,53 @@ final class MapView extends Component
     public function render(): string
     {
         return <<<HTML
+        <form class="filters">
+            <select name="category">
+                <option value="Measurement">Dosage</option>
+                <option value="Presumptive">Présumé</option>
+                <option value="Known PFAS User">Utilisateur</option>
+                <option value="PFAS Production Facility">Site de production de PFAS</option>
+            </select>
+
+            <details name="filtres">
+                <summary>Matrice</summary>
+                <div class="panel">
+                    <label><input type="checkbox" name="matrix[]" value="Biota"> Biota</label>
+                    <label><input type="checkbox" name="matrix[]" value="Drinking water"> Eau potable</label>
+                    <label><input type="checkbox" name="matrix[]" value="Groundwater"> Eau souterraine</label>
+                    <label><input type="checkbox" name="matrix[]" value="Leachate"> Lixiviat</label>
+                    <label><input type="checkbox" name="matrix[]" value="Rainwater"> Eau de pluie</label>
+                    <label><input type="checkbox" name="matrix[]" value="Sediment"> Sédiment</label>
+                    <label><input type="checkbox" name="matrix[]" value="Soil"> Sol</label>
+                    <label><input type="checkbox" name="matrix[]" value="Surface water"> Eau de surface</label>
+                </div>
+            </details>
+
+            <details name="filtres">
+                <summary>Substance</summary>
+                <div class="panel">
+                    <label><input type="checkbox" name="substance[]" value="PFOSi"> PFOSi</label>
+                    <label><input type="checkbox" name="substance[]" value="PFOS"> PFOS</label>
+                    <label><input type="checkbox" name="substance[]" value="PFOA"> PFOA</label>
+                    <label><input type="checkbox" name="substance[]" value="PFHxA"> PFHxA</label>
+                    <label><input type="checkbox" name="substance[]" value="PFHxS"> PFHxS</label>
+                    <label><input type="checkbox" name="substance[]" value="PFNA"> PFNA</label>
+                </div>
+            </details>
+
+            <details name="filtres">
+                <summary>Années</summary>
+                <div class="panel">
+                    <label><input type="checkbox" name="year[]" value="2026"> 2026</label>
+                    <label><input type="checkbox" name="year[]" value="2025"> 2025</label>
+                    <label><input type="checkbox" name="year[]" value="2024"> 2024</label>
+                    <label><input type="checkbox" name="year[]" value="2023"> 2023</label>
+                    <label><input type="checkbox" name="year[]" value="2022"> 2022</label>
+                    <label><input type="checkbox" name="year[]" value="2021"> 2021</label>
+                    <label><input type="checkbox" name="year[]" value="2020"> 2020</label>
+                </div>
+            </details>
+        </form>
         <div id="main-content">
             <div id="map"></div>
             <div id="info"> 

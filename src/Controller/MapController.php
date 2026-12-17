@@ -14,6 +14,12 @@ final class MapController
         $minLong = (float) $request->get('minLong');
         $maxLong = (float) $request->get('maxLong');
 
+        // variables des filtres
+        $category   = $request->get('category', 'Measurement');
+        $matrices   = (array) $request->get('matrix', []);
+        $substances = (array) $request->get('substance', []);
+        $years      = (array) $request->get('year', []);
+
         //liste des points imprimés, rajouter une requete SQL pour récupérer 
         // les points dans la base de données selon les coordonnées 
         // visibles à l'écran donné par les variables $minLat, $maxLat, 
