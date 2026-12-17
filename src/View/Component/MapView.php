@@ -62,6 +62,10 @@ final class MapView extends Component
                     <li id="dotName"></li>
                     <li id="lat"></li>
                     <li id="long"></li>
+                    <li id="category"></li>
+                    <li id="matrix"></li>
+                    <li id="substance"></li>
+                    <li id ="year"></li>
                 </ul>
             </div>
         </div>

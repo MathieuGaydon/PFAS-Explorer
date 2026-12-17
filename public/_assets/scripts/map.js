@@ -19,6 +19,10 @@ function getInfo(e) {
     document.getElementById('dotName').textContent = 'Nom : '+e.target.options.dotName;
     document.getElementById('lat').textContent = 'Latitude : '+p.lat;
     document.getElementById('long').textContent = 'Longitude : '+p.lng;
+    document.getElementById('category').textContent = 'Categorie : '+p.cat;
+    document.getElementById('matrix').textContent = 'Matrice : '+p.mat;
+    document.getElementById('substance').textContent = 'Substance : '+p.sub;
+    document.getElementById('year').textContent = 'Année : '+p.cat;
     document.getElementById('info').style.display = 'block';
     e.target.setStyle({fillColor: 'green', fillOpacity: 1});
 }
