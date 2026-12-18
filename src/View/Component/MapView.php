@@ -14,45 +14,46 @@ final class MapView extends Component
                 <option value="Known PFAS User">Utilisateur</option>
                 <option value="PFAS Production Facility">Site de production de PFAS</option>
             </select>
+            <div id="measurmentFilter">
+                <details name="filtres">
+                    <summary>Matrice</summary>
+                    <div class="panel">
+                        <label><input type="checkbox" name="matrix[]" value="Biota"> Biota</label>
+                        <label><input type="checkbox" name="matrix[]" value="Drinking water"> Eau potable</label>
+                        <label><input type="checkbox" name="matrix[]" value="Groundwater"> Eau souterraine</label>
+                        <label><input type="checkbox" name="matrix[]" value="Leachate"> Lixiviat</label>
+                        <label><input type="checkbox" name="matrix[]" value="Rainwater"> Eau de pluie</label>
+                        <label><input type="checkbox" name="matrix[]" value="Sediment"> Sédiment</label>
+                        <label><input type="checkbox" name="matrix[]" value="Soil"> Sol</label>
+                        <label><input type="checkbox" name="matrix[]" value="Surface water"> Eau de surface</label>
+                    </div>
+                </details>
 
-            <details name="filtres">
-                <summary>Matrice</summary>
-                <div class="panel">
-                    <label><input type="checkbox" name="matrix[]" value="Biota"> Biota</label>
-                    <label><input type="checkbox" name="matrix[]" value="Drinking water"> Eau potable</label>
-                    <label><input type="checkbox" name="matrix[]" value="Groundwater"> Eau souterraine</label>
-                    <label><input type="checkbox" name="matrix[]" value="Leachate"> Lixiviat</label>
-                    <label><input type="checkbox" name="matrix[]" value="Rainwater"> Eau de pluie</label>
-                    <label><input type="checkbox" name="matrix[]" value="Sediment"> Sédiment</label>
-                    <label><input type="checkbox" name="matrix[]" value="Soil"> Sol</label>
-                    <label><input type="checkbox" name="matrix[]" value="Surface water"> Eau de surface</label>
-                </div>
-            </details>
+                <details name="filtres">
+                    <summary>Substance</summary>
+                    <div class="panel">
+                        <label><input type="checkbox" name="substance[]" value="PFOSi"> PFOSi</label>
+                        <label><input type="checkbox" name="substance[]" value="PFOS"> PFOS</label>
+                        <label><input type="checkbox" name="substance[]" value="PFOA"> PFOA</label>
+                        <label><input type="checkbox" name="substance[]" value="PFHxA"> PFHxA</label>
+                        <label><input type="checkbox" name="substance[]" value="PFHxS"> PFHxS</label>
+                        <label><input type="checkbox" name="substance[]" value="PFNA"> PFNA</label>
+                    </div>
+                </details>
 
-            <details name="filtres">
-                <summary>Substance</summary>
-                <div class="panel">
-                    <label><input type="checkbox" name="substance[]" value="PFOSi"> PFOSi</label>
-                    <label><input type="checkbox" name="substance[]" value="PFOS"> PFOS</label>
-                    <label><input type="checkbox" name="substance[]" value="PFOA"> PFOA</label>
-                    <label><input type="checkbox" name="substance[]" value="PFHxA"> PFHxA</label>
-                    <label><input type="checkbox" name="substance[]" value="PFHxS"> PFHxS</label>
-                    <label><input type="checkbox" name="substance[]" value="PFNA"> PFNA</label>
-                </div>
-            </details>
-
-            <details name="filtres">
-                <summary>Années</summary>
-                <div class="panel">
-                    <label><input type="checkbox" name="year[]" value="2026"> 2026</label>
-                    <label><input type="checkbox" name="year[]" value="2025"> 2025</label>
-                    <label><input type="checkbox" name="year[]" value="2024"> 2024</label>
-                    <label><input type="checkbox" name="year[]" value="2023"> 2023</label>
-                    <label><input type="checkbox" name="year[]" value="2022"> 2022</label>
-                    <label><input type="checkbox" name="year[]" value="2021"> 2021</label>
-                    <label><input type="checkbox" name="year[]" value="2020"> 2020</label>
-                </div>
-            </details>
+                <details name="filtres">
+                    <summary>Années</summary>
+                    <div class="panel">
+                        <label><input type="checkbox" name="year[]" value="2026"> 2026</label>
+                        <label><input type="checkbox" name="year[]" value="2025"> 2025</label>
+                        <label><input type="checkbox" name="year[]" value="2024"> 2024</label>
+                        <label><input type="checkbox" name="year[]" value="2023"> 2023</label>
+                        <label><input type="checkbox" name="year[]" value="2022"> 2022</label>
+                        <label><input type="checkbox" name="year[]" value="2021"> 2021</label>
+                        <label><input type="checkbox" name="year[]" value="2020"> 2020</label>
+                    </div>
+                </details>
+            </div>
         </form>
         <div id="main-content">
             <div id="map"></div>
@@ -65,7 +66,7 @@ final class MapView extends Component
                     <li id="category"></li>
                     <li id="matrix"></li>
                     <li id="substance"></li>
-                    <li id ="year"></li>
+                    <li id ="date"></li>
                 </ul>
             </div>
         </div>

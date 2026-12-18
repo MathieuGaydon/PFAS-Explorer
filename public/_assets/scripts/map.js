@@ -22,7 +22,7 @@ function getInfo(e) {
     document.getElementById('category').textContent = 'Categorie : '+p.cat;
     document.getElementById('matrix').textContent = 'Matrice : '+p.mat;
     document.getElementById('substance').textContent = 'Substance : '+p.sub;
-    document.getElementById('year').textContent = 'Année : '+p.cat;
+    document.getElementById('date').textContent = 'Date : '+p.cat;
     document.getElementById('info').style.display = 'block';
     e.target.setStyle({fillColor: 'green', fillOpacity: 1});
 }
@@ -44,7 +44,26 @@ async function refresh() {
     dots.forEach(printDot);
 }
 
+var measurementFilter = document.getElementById('measurmentFilter');
+function showFilters() {
+    measurementFilter.style.display = 'flex';
+    measurementFilter.querySelectorAll('input').forEach(function (i) { i.disabled = false; });
+}
+function hideFilters() {
+    measurementFilter.style.display = 'none';
+    measurementFilter.querySelectorAll('input').forEach(function (i) { i.disabled = true; });
+}
+function updateFilters() {
+    if (form.elements['category'].value === 'Measurement') {
+        showFilters();
+    } else {
+        hideFilters();
+    }
+}
+updateFilters();
+
 //on rafraichis la carte a chaque mouvement
 map.on('moveend', refresh);
 refresh();
+form.addEventListener('change', updateFilters);
 form.addEventListener('change', refresh);

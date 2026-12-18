@@ -89,3 +89,8 @@
 #map {
     z-index: 0;
 }
+
+#measurmentFilter {
+    display: flex;
+    gap: 5px;
+}
