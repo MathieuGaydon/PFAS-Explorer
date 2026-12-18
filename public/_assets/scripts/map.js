@@ -62,9 +62,16 @@ function updateFilters() {
 }
 updateFilters();
 
+form.addEventListener('reset', function () {
+    setTimeout(function () {
+        updateFilters();
+        refresh();
+    }, 0);
+});
 
 //on rafraichis la carte a chaque mouvement
 map.on('moveend', refresh);
+
 refresh();
 form.addEventListener('change', updateFilters);
 form.addEventListener('change', refresh);
