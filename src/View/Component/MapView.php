@@ -44,13 +44,13 @@ final class MapView extends Component
                 <details name="filtres">
                     <summary>Années</summary>
                     <div class="panel">
-                        <label><input type="checkbox" name="year[]" value="2026"> 2026</label>
-                        <label><input type="checkbox" name="year[]" value="2025"> 2025</label>
-                        <label><input type="checkbox" name="year[]" value="2024"> 2024</label>
-                        <label><input type="checkbox" name="year[]" value="2023"> 2023</label>
-                        <label><input type="checkbox" name="year[]" value="2022"> 2022</label>
-                        <label><input type="checkbox" name="year[]" value="2021"> 2021</label>
-                        <label><input type="checkbox" name="year[]" value="2020"> 2020</label>
+                        <div class="range-values">
+                            <span id="yearMinOut">2020</span> – <span id="yearMaxOut">2026</span>
+                        </div>
+                        <div class="range-slider">
+                            <input type="range" id="yearMin" name="year_min" min="2020" max="2026" step="1" value="2020" aria-label="Année minimum">
+                            <input type="range" id="yearMax" name="year_max" min="2020" max="2026" step="1" value="2026" aria-label="Année maximum">
+                        </div>
                     </div>
                 </details>
             </div>

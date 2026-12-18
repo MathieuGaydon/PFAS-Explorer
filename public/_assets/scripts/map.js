@@ -44,16 +44,21 @@ async function refresh() {
     dots.forEach(printDot);
 }
 
+
+//
 var measurementFilter = document.getElementById('measurmentFilter');
 function showFilters() {
+    //montre les filtres
     measurementFilter.style.display = 'flex';
-    measurementFilter.querySelectorAll('input').forEach(function (i) { i.disabled = false; });
+    measurementFilter.querySelectorAll('input').forEach(function (i) { i.disabled = false; }); //invalide les filtres séléctionnés
 }
 function hideFilters() {
+    //cache les filtres
     measurementFilter.style.display = 'none';
-    measurementFilter.querySelectorAll('input').forEach(function (i) { i.disabled = true; });
+    measurementFilter.querySelectorAll('input').forEach(function (i) { i.disabled = true; }); //invalide les filtres séléctionnés
 }
 function updateFilters() {
+    //applique le changement caché/montré en fonction de Maesurment ou non
     if (form.elements['category'].value === 'Measurement') {
         showFilters();
     } else {
@@ -61,9 +66,9 @@ function updateFilters() {
     }
 }
 updateFilters();
-
 form.addEventListener('reset', function () {
     setTimeout(function () {
+        syncYears();
         updateFilters();
         refresh();
     }, 0);
@@ -73,11 +78,35 @@ form.addEventListener('reset', function () {
 map.on('moveend', refresh);
 
 refresh();
+
 form.addEventListener('change', updateFilters);
 form.addEventListener('change', refresh);
 
+
+// ecouteur pour fermer les filtres si on clique ailleur sur la page
 document.addEventListener('click', function (e) {
     form.querySelectorAll('details[open]').forEach(function (d) {
         if (!d.contains(e.target)) d.open = false;
     });
 });
+
+
+
+//bloc pour le slider année
+const yearMin = document.getElementById('yearMin');
+const yearMax = document.getElementById('yearMax');
+const yearMinOut = document.getElementById('yearMinOut');
+const yearMaxOut = document.getElementById('yearMaxOut');
+
+function syncYears(changed) {
+    if (+yearMin.value > +yearMax.value) {
+        //la poignée déplacée pousse l'autre
+        if (changed === yearMin) yearMax.value = yearMin.value;
+        else yearMin.value = yearMax.value;
+    }
+    yearMinOut.textContent = yearMin.value;
+    yearMaxOut.textContent = yearMax.value;
+}
+yearMin.addEventListener('input', () => syncYears(yearMin));
+yearMax.addEventListener('input', () => syncYears(yearMax));
+//fin bloc slider année
