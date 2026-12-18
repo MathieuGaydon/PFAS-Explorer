@@ -14,7 +14,7 @@ final class MapView extends Component
                 <option value="Known PFAS User">Utilisateur</option>
                 <option value="PFAS Production Facility">Site de production de PFAS</option>
             </select>
-            <div id="measurmentFilter">
+            <div id="measurmentFilter"> //filtres disparaissant si category!= maesurment
                 <details name="filtres">
                     <summary>Matrice</summary>
                     <div class="panel">
@@ -26,6 +26,7 @@ final class MapView extends Component
                         <label><input type="checkbox" name="matrix[]" value="Sediment"> Sédiment</label>
                         <label><input type="checkbox" name="matrix[]" value="Soil"> Sol</label>
                         <label><input type="checkbox" name="matrix[]" value="Surface water"> Eau de surface</label>
+                        //finir d'ajouter les options
                     </div>
                 </details>
 
@@ -38,6 +39,7 @@ final class MapView extends Component
                         <label><input type="checkbox" name="substance[]" value="PFHxA"> PFHxA</label>
                         <label><input type="checkbox" name="substance[]" value="PFHxS"> PFHxS</label>
                         <label><input type="checkbox" name="substance[]" value="PFNA"> PFNA</label>
+                        //finir d'ajouter les options
                     </div>
                 </details>
 
@@ -54,7 +56,7 @@ final class MapView extends Component
                     </div>
                 </details>
             </div>
-            <input type="reset" class="button" value="Réinitialiser" />
+            <input type="reset" class="button" value="Réinitialiser" /> //bouton de reset
         </form>
         <div id="main-content">
             <div id="map"></div>
