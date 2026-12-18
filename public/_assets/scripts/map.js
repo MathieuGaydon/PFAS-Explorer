@@ -62,8 +62,15 @@ function updateFilters() {
 }
 updateFilters();
 
+
 //on rafraichis la carte a chaque mouvement
 map.on('moveend', refresh);
 refresh();
 form.addEventListener('change', updateFilters);
 form.addEventListener('change', refresh);
+
+document.addEventListener('click', function (e) {
+    form.querySelectorAll('details[open]').forEach(function (d) {
+        if (!d.contains(e.target)) d.open = false;
+    });
+});

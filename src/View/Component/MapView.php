@@ -54,6 +54,7 @@ final class MapView extends Component
                     </div>
                 </details>
             </div>
+            <input type="reset" class="button" name="reset" value="Réinitialiser" />
         </form>
         <div id="main-content">
             <div id="map"></div>
