@@ -49,7 +49,7 @@ final class MapView extends Component
                         <div class="range-values">
                             <span id="yearMinOut">1977</span> – <span id="yearMaxOut">2026</span>
                         </div>
-                        <div class="range-slider"> <!-- slider pour la séléction de l'année-->
+                        <div class="range-slider"> <!-- slider pour la séléction de l'année de 1977 à 2026 (comme sur le pdh)-->
                             <div class="range-fill" id="rangeFill"></div>
                             <input type="range" id="yearMin" name="year_min" min="1977" max="2026" step="1" value="1977" aria-label="Année minimum">
                             <input type="range" id="yearMax" name="year_max" min="1977" max="2026" step="1" value="2026" aria-label="Année maximum">
@@ -60,8 +60,8 @@ final class MapView extends Component
             <input type="reset" class="button" value="Réinitialiser" /> <!-- bouton de reset -->
         </form>
         <div id="main-content">
-            <div id="map"></div>
-            <div id="info"> 
+            <div id="map"></div> <!-- corps de la carte -->
+            <div id="info"> <!-- fenetre d'information sur le point cliqué (caché au démarrage)-->
                 <h2>Point sélectionné :</h2>
                 <ul>
                     <li id="dotName"></li>
@@ -74,6 +74,7 @@ final class MapView extends Component
                 </ul>
             </div>
         </div>
+        <!-- chargement des scripts js (ceux des plugins et le notre)-->
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
         <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
         <script src="/_assets/scripts/map.js" defer></script>

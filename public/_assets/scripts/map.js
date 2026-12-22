@@ -112,6 +112,6 @@ function syncYears(changed) {
     yearMinOut.textContent = yearMin.value;
     yearMaxOut.textContent = yearMax.value;
 }
-yearMin.addEventListener('input', () => syncYears(yearMin));
-yearMax.addEventListener('input', () => syncYears(yearMax));
+yearMin.addEventListener('input', () => syncYears(yearMin)); //ecouteur sur la poignée basse
+yearMax.addEventListener('input', () => syncYears(yearMax)); //ecouteur sur la poignée haute
 //fin bloc slider année
