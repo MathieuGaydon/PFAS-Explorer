@@ -47,12 +47,12 @@ final class MapView extends Component
                     <summary>Années</summary>
                     <div class="panel">
                         <div class="range-values">
-                            <span id="yearMinOut">2020</span> – <span id="yearMaxOut">2026</span>
+                            <span id="yearMinOut">1977</span> – <span id="yearMaxOut">2026</span>
                         </div>
-                        <div class="range-slider">
+                        <div class="range-slider"> <!-- slider pour la séléction de l'année-->
                             <div class="range-fill" id="rangeFill"></div>
-                            <input type="range" id="yearMin" name="year_min" min="2020" max="2026" step="1" value="2020" aria-label="Année minimum">
-                            <input type="range" id="yearMax" name="year_max" min="2020" max="2026" step="1" value="2026" aria-label="Année maximum">
+                            <input type="range" id="yearMin" name="year_min" min="1977" max="2026" step="1" value="1977" aria-label="Année minimum">
+                            <input type="range" id="yearMax" name="year_max" min="1977" max="2026" step="1" value="2026" aria-label="Année maximum">
                         </div>
                     </div>
                 </details>

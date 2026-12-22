@@ -127,7 +127,7 @@
     background: #23314A;
     border-radius: 2px;
 }
-.range-slider input[type=range] {
+.range-slider input[type=range] { /**/
     position: absolute;
     left: 0;
     top: 0;
@@ -136,10 +136,10 @@
     margin: 0;
     background: none;
     pointer-events: none; /* seules les poignées captent la souris */
-    -webkit-appearance: none;
+    -webkit-appearance: none; 
     appearance: none;
 }
-.range-slider input[type=range]::-webkit-slider-thumb {
+.range-slider input[type=range]::-webkit-slider-thumb { /**/
     -webkit-appearance: none;
     pointer-events: auto;
     width: 16px;
@@ -149,7 +149,7 @@
     cursor: pointer;
     border: 0;
 }
-.range-slider input[type=range]::-moz-range-thumb {
+.range-slider input[type=range]::-moz-range-thumb { /*version pour firefox*/
     pointer-events: auto;
     width: 16px;
     height: 16px;
@@ -158,3 +158,4 @@
     cursor: pointer;
     border: 0;
 }
+/* fin slider année */
