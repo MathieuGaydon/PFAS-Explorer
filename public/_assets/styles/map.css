@@ -96,7 +96,7 @@
 }
 
 
-//slider année
+/* slider année */
 .range-values {
     text-align: center;
     font-weight: 600;
@@ -115,6 +115,16 @@
     height: 4px;
     margin-top: -2px;
     background: #ccc;
+    border-radius: 2px;
+}
+.range-fill {
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+    left: 8px;
+    width: calc(100% - 16px);
+    background: #23314A;
     border-radius: 2px;
 }
 .range-slider input[type=range] {

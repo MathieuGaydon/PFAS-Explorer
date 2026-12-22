@@ -14,7 +14,7 @@ final class MapView extends Component
                 <option value="Known PFAS User">Utilisateur</option>
                 <option value="PFAS Production Facility">Site de production de PFAS</option>
             </select>
-            <div id="measurmentFilter"> //filtres disparaissant si category!= maesurment
+            <div id="measurmentFilter"> <!-- filtres disparaissant si category != measurment -->
                 <details name="filtres">
                     <summary>Matrice</summary>
                     <div class="panel">
@@ -26,7 +26,7 @@ final class MapView extends Component
                         <label><input type="checkbox" name="matrix[]" value="Sediment"> Sédiment</label>
                         <label><input type="checkbox" name="matrix[]" value="Soil"> Sol</label>
                         <label><input type="checkbox" name="matrix[]" value="Surface water"> Eau de surface</label>
-                        //finir d'ajouter les options
+                        <!-- finir d'ajouter les options -->
                     </div>
                 </details>
 
@@ -39,7 +39,7 @@ final class MapView extends Component
                         <label><input type="checkbox" name="substance[]" value="PFHxA"> PFHxA</label>
                         <label><input type="checkbox" name="substance[]" value="PFHxS"> PFHxS</label>
                         <label><input type="checkbox" name="substance[]" value="PFNA"> PFNA</label>
-                        //finir d'ajouter les options
+                        <!-- finir d'ajouter les options -->
                     </div>
                 </details>
 
@@ -50,13 +50,14 @@ final class MapView extends Component
                             <span id="yearMinOut">2020</span> – <span id="yearMaxOut">2026</span>
                         </div>
                         <div class="range-slider">
+                            <div class="range-fill" id="rangeFill"></div>
                             <input type="range" id="yearMin" name="year_min" min="2020" max="2026" step="1" value="2020" aria-label="Année minimum">
                             <input type="range" id="yearMax" name="year_max" min="2020" max="2026" step="1" value="2026" aria-label="Année maximum">
                         </div>
                     </div>
                 </details>
             </div>
-            <input type="reset" class="button" value="Réinitialiser" /> //bouton de reset
+            <input type="reset" class="button" value="Réinitialiser" /> <!-- bouton de reset -->
         </form>
         <div id="main-content">
             <div id="map"></div>

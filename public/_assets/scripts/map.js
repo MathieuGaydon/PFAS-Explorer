@@ -97,6 +97,7 @@ const yearMin = document.getElementById('yearMin');
 const yearMax = document.getElementById('yearMax');
 const yearMinOut = document.getElementById('yearMinOut');
 const yearMaxOut = document.getElementById('yearMaxOut');
+const rangeFill = document.getElementById('rangeFill');
 
 function syncYears(changed) {
     if (+yearMin.value > +yearMax.value) {
@@ -104,6 +105,10 @@ function syncYears(changed) {
         if (changed === yearMin) yearMax.value = yearMin.value;
         else yearMin.value = yearMax.value;
     }
+    var debut = (yearMin.value - yearMin.min) / (yearMin.max - yearMin.min);
+    var fin = (yearMax.value - yearMin.min) / (yearMin.max - yearMin.min);
+    rangeFill.style.left = 'calc(8px + (100% - 16px) * ' + debut + ')';
+    rangeFill.style.width = 'calc((100% - 16px) * ' + (fin - debut) + ')';
     yearMinOut.textContent = yearMin.value;
     yearMaxOut.textContent = yearMax.value;
 }
